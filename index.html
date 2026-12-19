@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>వట్టిమల్ల గ్రామపంచాయతీ | అధికారిక పోర్టల్</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        gov: {
+                            green: '#1b5e20',
+                            lightGreen: '#e8f5e9',
+                            saffron: '#e65100',
+                            blue: '#0d47a1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth scrolling for anchor links */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Subtle ticker animation */
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 28s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+        .portal-header {
+            height: 96px;
+        }
+        .portal-banner {
+            min-height: 520px;
+            background:
+                linear-gradient(90deg, rgba(20, 37, 29, 0.42), rgba(87, 61, 38, 0.08)),
+                url("https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1800&q=88") center 48% / cover no-repeat;
+        }
+        .banner-copy {
+            background: linear-gradient(90deg, rgba(28, 31, 30, 0.94), rgba(28, 31, 30, 0.72));
+        }
+        .leader-card {
+            background: rgba(255, 255, 255, 0.97);
+        }
+        .leader-photo {
+            object-fit: cover;
+            object-position: 50% 24%;
+            transform: scale(1.25);
+            border-radius: 9999px;
+            clip-path: circle(50%);
+        }
+        .sarpanch-photo {
+            object-fit: cover;
+            object-position: 50% 28%;
+            transform: scale(1.20);
+            border-radius: 9999px;
+            clip-path: circle(50%);
+        }
+        @media (max-width: 1023px) {
+            .portal-header {
+                height: auto;
+            }
+            .portal-banner {
+                min-height: 620px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- Main Header & Navigation -->
+    <header class="bg-white shadow-sm sticky top-0 z-50 border-b border-slate-200">
+        <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 portal-header flex items-center">
+            <div class="w-full flex justify-between items-center">
+                <!-- Emblem & Brand -->
+                <a href="#" class="flex items-center space-x-3 sm:space-x-4 group">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white border-2 border-gov-green flex items-center justify-center text-gov-green shadow-sm group-hover:scale-105 transition">
+                        <i class="fa-solid fa-wheat-awn text-2xl sm:text-3xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-700 tracking-tight leading-tight">వట్టిమల్ల గ్రామపంచాయతీ</h1>
+                        <p class="text-xs sm:text-sm font-semibold text-gov-green mt-1">తెలంగాణ ప్రభుత్వం</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden xl:flex items-center space-x-6">
+                    <a href="#home" class="text-[15px] font-bold text-amber-600">హోమ్</a>
+                    <a href="#about" class="text-[15px] font-bold text-gov-green hover:text-green-700 transition">గురించి</a>
+                    <a href="#services" class="text-[15px] font-bold text-gov-green hover:text-green-700 transition">సేవలు</a>
+                    <a href="#works" class="text-[15px] font-bold text-gov-green hover:text-green-700 transition">అభివృద్ధి</a>
+                    <a href="#representatives" class="text-[15px] font-bold text-gov-green hover:text-green-700 transition">నాయకత్వం</a>
+                    <a href="#gallery" class="text-[15px] font-bold text-gov-green hover:text-green-700 transition">చిత్రాలు</a>
+                    <a href="#grievance" class="text-[15px] font-bold text-gov-green hover:text-green-700 transition">సంప్రదించండి</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="xl:hidden p-2.5 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#home" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-gov-lightGreen hover:text-gov-green">హోమ్</a>
+            <a href="#about" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-gov-lightGreen hover:text-gov-green">గ్రామం గురించి</a>
+            <a href="#services" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-gov-lightGreen hover:text-gov-green">పౌరసేవలు</a>
+            <a href="#works" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-gov-lightGreen hover:text-gov-green">అభివృద్ధి పనులు</a>
+            <a href="#representatives" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-gov-lightGreen hover:text-gov-green">నాయకత్వం & సంప్రదింపు</a>
+            <a href="#gallery" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-gov-lightGreen hover:text-gov-green">ఫోటో గ్యాలరీ</a>
+            <a href="#grievance" class="block mt-2 px-3 py-2.5 rounded-lg text-base font-semibold bg-gov-green text-white text-center">ఫిర్యాదు నమోదు</a>
+        </div>
+    </header>
+
+    <!-- News / Announcements Ticker -->
+    <div class="hidden bg-amber-50 border-b border-amber-200 overflow-hidden py-2">
+        <div class="max-w-7xl mx-auto px-4 flex items-center">
+            <span class="bg-gov-saffron text-white text-xs font-bold uppercase px-2.5 py-1 rounded mr-3 shrink-0 z-10">
+                <i class="fa-solid fa-bullhorn mr-1"></i> Notice
+            </span>
+            <div class="overflow-hidden w-full">
+                <p class="animate-marquee text-sm text-amber-900 font-medium">
+                    • Gram Sabha meeting scheduled for the 1st Saturday of next month at 10:00 AM near the Panchayat Bhavan. &nbsp;&nbsp;|&nbsp;&nbsp;
+                    • Property tax payment with early rebate is open until March 31st. &nbsp;&nbsp;|&nbsp;&nbsp;
+                    • Haritha Haram plantation drive: Collect free saplings from the Vattimalla Village Nursery. &nbsp;&nbsp;|&nbsp;&nbsp;
+                    • Keep our village clean — segregate wet and dry waste daily for the Swachh tractor.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Banner -->
+    <section id="home" class="portal-banner relative overflow-hidden">
+        <div class="relative max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 h-full min-h-[520px] lg:min-h-[520px] flex items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-[58%_42%] gap-8 items-center w-full py-10 lg:py-14">
+                <div class="banner-copy text-white min-h-[390px] flex flex-col justify-center px-8 sm:px-12 py-10 rounded-sm shadow-2xl">
+                    <p class="text-sm sm:text-base font-semibold text-amber-200 mb-3">వట్టిమల్ల గ్రామపంచాయతీ</p>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold leading-[1.08] tracking-tight max-w-xl">
+                        వట్టిమల్ల గ్రామం – మన ఊరు, మన గర్వం!
+                    </h2>
+                    <p class="mt-5 text-base sm:text-lg text-white/90 max-w-xl leading-relaxed">
+                        తెలంగాణ సంస్కృతి, సంప్రదాయాలు, పల్లె జీవన సౌందర్యానికి ప్రతీకగా నిలిచే మన వట్టిమల్ల గ్రామం. ఐక్యత, ఆత్మీయత, అభివృద్ధి మన గ్రామ ప్రత్యేకతలు.
+                        మన గ్రామం – మన బాధ్యత | అభివృద్ధి వైపు మన అడుగులు
+                    </p>
+                    <div class="mt-7">
+                        <a href="#services" class="inline-flex items-center px-7 py-3.5 rounded-full bg-white text-gov-blue font-bold text-sm sm:text-base shadow-lg hover:bg-blue-50 transition">
+                            Explore Services
+                        </a>
+                    </div>
+                    <div class="flex items-center gap-2 mt-10" aria-label="Banner slides">
+                        <span class="w-3 h-3 rounded-full bg-gov-saffron"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-white/60"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-white/60"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-white/60"></span>
+                    </div>
+                </div>
+
+                <div class="space-y-5">
+                    <div class="leader-card rounded-full min-h-[132px] flex items-center px-5 pr-8 shadow-xl">
+                        <img src="assets/gunda-venkatesh.png" alt="Gunda. Venkatesh" class="sarpanch-photo w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-white shrink-0 -ml-1 shadow-md">
+                        <div class="ml-5">
+                            <p class="text-lg sm:text-xl font-bold text-slate-600">గౌరవప్రదమైన సర్పంచ్</p>
+                            <p class="mt-1 text-base sm:text-lg text-slate-700">Gunda. Venkatesh</p>
+                            <p class="mt-1 text-sm sm:text-base text-slate-600">వట్టిమల్ల గ్రామపంచాయతీ</p>
+                        </div>
+                    </div>
+                    <div class="leader-card rounded-full min-h-[132px] flex items-center px-5 pr-8 shadow-xl">
+                        <img src="assets/sampath.png" alt="Gangaram. Sampath" class="leader-photo w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-white shrink-0 -ml-1 shadow-md">
+                        <div class="ml-5">
+                            <p class="text-lg sm:text-xl font-bold text-slate-600">గౌరవప్రదమైన ఉప సర్పంచ్</p>
+                            <p class="mt-1 text-base sm:text-lg text-slate-700">Gangaram. Sampath</p>
+                            <p class="mt-1 text-sm sm:text-base text-slate-600">వట్టిమల్ల గ్రామపంచాయతీ</p>
+                        </div>
+                    </div>
+                    <div class="leader-card rounded-full min-h-[132px] flex items-center px-5 pr-8 shadow-xl">
+                        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-blue-50 border-4 border-white flex items-center justify-center text-blue-700 text-4xl shrink-0 -ml-1 shadow-md">
+                            <i class="fa-solid fa-id-badge"></i>
+                        </div>
+                        <div class="ml-5">
+                            <p class="text-lg sm:text-xl font-bold text-slate-600">పంచాయతీ కార్యదర్శి</p>
+                            <p class="mt-2 text-base sm:text-lg text-slate-700">పరిపాలనా అధికారి</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <video controls preload="metadata" class="w-full aspect-video rounded-2xl shadow-lg object-cover border border-slate-200" aria-label="Vattimalla village lush green fields video">
+                        <source src="assets/vattimalla-lush-green-fields.mp4" type="video/mp4">
+                        మీ బ్రౌజర్ వీడియోను ప్లే చేయలేదు.
+                    </video>
+                    <div class="absolute -bottom-5 -right-2 sm:right-6 bg-white p-4 rounded-xl shadow-lg border border-slate-100 flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center">
+                            <i class="fa-solid fa-award text-lg"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-medium">దృష్టి</p>
+                            <p class="text-sm font-bold text-slate-900">ఆదర్శ గ్రామపంచాయతీ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-5 pt-4 lg:pt-0">
+                    <span class="text-sm font-bold uppercase tracking-wider text-gov-green">మా గ్రామం గురించి</span>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-slate-900">సంప్రదాయం, వ్యవసాయం & సామాజిక అభివృద్ధి</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        వట్టిమల్ల గ్రామపంచాయతీ వ్యవసాయం, సాంస్కృతిక సామరస్యం మరియు సామూహిక పురోగతిపై ఆధారపడిన సజీవ గ్రామ సమాజం. తెలంగాణ పంచాయతీ రాజ్ చట్టం ప్రకారం స్థానిక పరిపాలన అవసరమైన మౌలిక వసతులు, శుభ్రమైన తాగునీరు, నాణ్యమైన పారిశుధ్యం మరియు పారదర్శక సంక్షేమ కార్యక్రమాలను అందించడంపై దృష్టి సారిస్తుంది.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="flex items-start space-x-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                            <i class="fa-solid fa-droplet text-blue-600 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-slate-900 text-sm">మిషన్ భగీరథ</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">ప్రతి ఇంటికి సురక్షిత తాగునీరు.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                            <i class="fa-solid fa-tree text-emerald-600 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-slate-900 text-sm">పల్లె ప్రగతి</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">నర్సరీలు, వైకుంఠధామం & పచ్చదన ప్రాంతాలు.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                            <i class="fa-solid fa-road text-slate-700 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-slate-900 text-sm">CC రోడ్లు & డ్రైనేజీలు</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">ఎల్లకాలం ఉపయోగపడే ఇంటి వీధులు మరియు భూగర్భ డ్రైనేజీ.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                            <i class="fa-solid fa-school text-amber-600 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-slate-900 text-sm">విద్య & ఆరోగ్యం</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">ప్రాథమిక/ఉన్నత పాఠశాలలు, అంగన్వాడీ & ఆరోగ్య ఉప కేంద్రం.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Citizen Services Section -->
+    <section id="services" class="py-16 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-sm font-bold uppercase tracking-wider text-gov-green">ఈ-గవర్నెన్స్</span>
+                <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">పౌరసేవలు</h3>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                    పంచాయతీ కార్యాలయంలో లేదా ఆన్లైన్లో అవసరమైన సర్టిఫికేట్లు, పన్నులు మరియు స్థానిక అనుమతులను త్వరగా పొందండి.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service Card 1 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md hover:border-gov-green/40 transition group">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-baby text-xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900">జనన & మరణ ధృవపత్రాలు</h4>
+                    <p class="text-sm text-slate-600 mt-2 mb-4">జనన మరియు మరణ నమోదు, దిద్దుబాటు లేదా నకలు ప్రతుల కోసం దరఖాస్తు చేయండి.</p>
+                    <button onclick="openServiceModal('జనన & మరణ ధృవపత్రాలు', 'అవసరమైన పత్రాలు: ఆసుపత్రి విడుదల సారాంశం / వైద్య ధృవపత్రం, తల్లిదండ్రులు లేదా దరఖాస్తుదారుల ఆధార్ నకళ్లు మరియు వార్డు సభ్యుల ధృవీకరణ. పంచాయతీ కార్యదర్శి కార్యాలయంలో ప్రాసెస్ సమయం 3–5 పని దినాలు.')" class="text-sm font-semibold text-gov-green hover:underline flex items-center">
+                        View Requirements <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md hover:border-gov-green/40 transition group">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-house-chimney text-xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900">ఇంటి & ఆస్తి పన్ను</h4>
+                    <p class="text-sm text-slate-600 mt-2 mb-4">అసెస్మెంట్ సంఖ్యను పరిశీలించి, వార్షిక పన్నును చెల్లించి అధికారిక రశీదు పొందండి.</p>
+                    <button onclick="openServiceModal('ఇంటి & ఆస్తి పన్ను', 'పని దినాలలో ఉదయం 10:00 నుండి సాయంత్రం 4:00 వరకు పంచాయతీ కార్యాలయంలో వార్షిక గ్రామపంచాయతీ ఇంటిపన్ను మరియు నీటి పన్ను చెల్లించండి. గత సంవత్సరం రశీదు మరియు హౌస్ అసెస్మెంట్ నంబర్ సిద్ధంగా ఉంచుకోండి.')" class="text-sm font-semibold text-gov-green hover:underline flex items-center">
+                        View Details <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md hover:border-gov-green/40 transition group">
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-helmet-safety text-xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900">భవన అనుమతులు</h4>
+                    <p class="text-sm text-slate-600 mt-2 mb-4">TS-bPASS మార్గదర్శకాల ప్రకారం లేఅవుట్ అనుమతి మరియు నివాస నిర్మాణ హక్కు పొందండి.</p>
+                    <button onclick="openServiceModal('భవన అనుమతులు', 'అవసరమైన పత్రాలు: నమోదు చేసిన అమ్మకపు ఒప్పందం / లింక్ పత్రాలు, సైట్ ప్లాన్, Encumbrance Certificate (EC) మరియు దరఖాస్తుదారు ఆధార్. చిన్న నివాస స్థలాలకు తక్షణ స్వయం ధృవీకరణ మార్గదర్శకాలు వర్తిస్తాయి.')" class="text-sm font-semibold text-gov-green hover:underline flex items-center">
+                        View Requirements <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md hover:border-gov-green/40 transition group">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-50 text-cyan-700 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-faucet-drip text-xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900">కొత్త ట్యాప్ కనెక్షన్</h4>
+                    <p class="text-sm text-slate-600 mt-2 mb-4">గృహ తాగునీటి ట్యాప్ కనెక్షన్ కోసం దరఖాస్తు చేయండి లేదా పైప్ లీకేజ్ వివరించండి.</p>
+                    <button onclick="openServiceModal('నీటి ట్యాప్ కనెక్షన్', 'ఇంటి పన్ను రశీదు నకలుతో పంచాయతీ కార్యదర్శికి వ్రాతపూర్వక దరఖాస్తు సమర్పించండి. గ్రామ లైన్మెన్ స్థలం పరిశీలించి అమరికను ఏర్పాటు చేస్తారు.')" class="text-sm font-semibold text-gov-green hover:underline flex items-center">
+                        View Requirements <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md hover:border-gov-green/40 transition group">
+                    <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-store text-xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900">వ్యాపార & దుకాణ లైసెన్స్</h4>
+                    <p class="text-sm text-slate-600 mt-2 mb-4">స్థానిక వ్యాపార అనుమతికి దరఖాస్తు చేయండి లేదా వార్షిక దుకాణ లైసెన్స్ పునరుద్ధరించండి.</p>
+                    <button onclick="openServiceModal('వ్యాపార & దుకాణ లైసెన్స్', 'అవసరమైన పత్రాలు: అద్దె ఒప్పందం లేదా యాజమాన్య ధృవపత్రం, ఆధార్ నకలు, పాస్‌పోర్ట్ ఫోటో మరియు వ్యాపార స్వభావ ప్రకటన.')" class="text-sm font-semibold text-gov-green hover:underline flex items-center">
+                        View Requirements <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md hover:border-gov-green/40 transition group">
+                    <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-hand-holding-heart text-xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900">సంక్షేమ పథకాలు & పెన్షన్లు</h4>
+                    <p class="text-sm text-slate-600 mt-2 mb-4">ఆసరా/చేతూత పెన్షన్లు, రైతు భరోసా మరియు గృహ నిర్మాణ పథకాల సమాచారం.</p>
+                    <button onclick="openServiceModal('సంక్షేమ పథకాలు & పెన్షన్లు', 'అర్హతను పరిశీలించి గ్రామ్ సభ సమయంలో లేదా పంచాయతీ కార్యాలయంలో సహాయక పత్రాలు (రేషన్ కార్డు, ఆధార్, బ్యాంకు పాస్‌బుక్ మరియు అవసరమైతే ఆదాయ/కుల ధృవపత్రం) సమర్పించండి.')" class="text-sm font-semibold text-gov-green hover:underline flex items-center">
+                        View Requirements <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Development Works Section -->
+    <section id="works" class="py-16 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-sm font-bold uppercase tracking-wider text-gov-green">పారదర్శకత</span>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">ఇటీవలి & కొనసాగుతున్న అభివృద్ధి పనులు</h3>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterWorks('all')" class="work-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-gov-green text-white transition">All</button>
+                    <button onclick="filterWorks('completed')" class="work-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Completed</button>
+                    <button onclick="filterWorks('ongoing')" class="work-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Ongoing</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="works-grid">
+                <!-- Work Item 1 -->
+                <div class="work-card completed bg-slate-50 rounded-2xl p-5 border border-slate-200">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">పూర్తయింది</span>
+                        <span class="text-xs text-slate-500 font-medium">వార్డు 1–4</span>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-base">CC రోడ్డు & పార్శ్వ డ్రైన్ నిర్మాణం</h4>
+                    <p class="text-sm text-slate-600 mt-2">తగిన వర్షపు నీటి పారుదలతో సిమెంట్ కాంక్రీట్ అంతర్గత రోడ్లు వేయడం.</p>
+                    <div class="mt-4 pt-3 border-t border-slate-200 flex justify-between text-xs text-slate-500">
+                        <span>పథకం: 15వ ఆర్థిక సంఘం</span>
+                        <span class="font-semibold text-slate-700">100%</span>
+                    </div>
+                </div>
+
+                <!-- Work Item 2 -->
+                <div class="work-card ongoing bg-slate-50 rounded-2xl p-5 border border-slate-200">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">కొనసాగుతుంది</span>
+                        <span class="text-xs text-slate-500 font-medium">ప్రధాన రోడ్డు</span>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-base">సౌర వీధి దీపాల విస్తరణ</h4>
+                    <p class="text-sm text-slate-600 mt-2">గ్రామ బయటి ప్రాంతాల్లో శక్తిసంపన్నమైన LED మరియు సౌర వీధి దీపాలను అమర్చడం.</p>
+                    <div class="mt-4 pt-3 border-t border-slate-200">
+                        <div class="flex justify-between text-xs text-slate-500 mb-1">
+                            <span>పురోగతి</span>
+                            <span class="font-semibold text-slate-700">70%</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2">
+                            <div class="bg-amber-500 h-2 rounded-full" style="width: 70%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Work Item 3 -->
+                <div class="work-card completed bg-slate-50 rounded-2xl p-5 border border-slate-200">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">పూర్తయింది</span>
+                        <span class="text-xs text-slate-500 font-medium">గ్రామ బహిరంగ ప్రాంతం</span>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-base">పల్లె ప్రకృతి వనం</h4>
+                    <p class="text-sm text-slate-600 mt-2">నడిచే మార్గం, ఆసనాలు మరియు స్థానిక చెట్లతో సామాజిక పచ్చని పార్కు.</p>
+                    <div class="mt-4 pt-3 border-t border-slate-200 flex justify-between text-xs text-slate-500">
+                        <span>పథకం: MGNREGS / రాష్ట్రం</span>
+                        <span class="font-semibold text-slate-700">100%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership & Representatives -->
+    <section id="representatives" class="py-16 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-sm font-bold uppercase tracking-wider text-gov-green">పరిపాలన</span>
+                <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">పంచాయతీ నాయకత్వం</h3>
+                <p class="text-slate-600 mt-2 text-sm">ఎన్నికైన ప్రతినిధులు మరియు గ్రామ పరిపాలనా అధికారులను సంప్రదించండి.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-2xl p-6 text-center shadow-sm border border-slate-200">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-gov-lightGreen text-gov-green flex items-center justify-center text-3xl font-bold border-2 border-gov-green mb-4">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900">సర్పంచ్</h4>
+                    <p class="text-sm text-gov-green font-semibold">వట్టిమల్ల గ్రామపంచాయతీ</p>
+                    <p class="text-xs text-slate-500 mt-3"><i class="fa-solid fa-clock mr-1"></i> కార్యాలయ సమయం: సోమ–శని, ఉదయం 10 – మధ్యాహ్నం 2</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 text-center shadow-sm border border-slate-200">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-amber-50 text-amber-700 flex items-center justify-center text-3xl font-bold border-2 border-amber-500 mb-4">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900">ఉప-సర్పంచ్ & వార్డు సభ్యులు</h4>
+                    <p class="text-sm text-amber-700 font-semibold">వార్డులు 1 నుండి 12 వరకు</p>
+                    <p class="text-xs text-slate-500 mt-3"><i class="fa-solid fa-location-dot mr-1"></i> సంబంధిత వార్డు కేంద్రాలలో అందుబాటులో ఉంటారు</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 text-center shadow-sm border border-slate-200">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-blue-50 text-blue-700 flex items-center justify-center text-3xl font-bold border-2 border-blue-600 mb-4">
+                        <i class="fa-solid fa-id-badge"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900">పంచాయతీ కార్యదర్శి</h4>
+                    <p class="text-sm text-blue-700 font-semibold">పరిపాలనా అధికారి</p>
+                    <p class="text-xs text-slate-500 mt-3"><i class="fa-solid fa-clock mr-1"></i> సోమ–శని, ఉదయం 10:00 – సాయంత్రం 5:00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section id="gallery" class="py-16 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-sm font-bold uppercase tracking-wider text-gov-green">ఝలకలు</span>
+                <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">గ్రామ ఫోటో గ్యాలరీ</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="overflow-hidden rounded-xl border border-slate-200 shadow-sm group">
+                    <img src="https://placehold.co/600x400/1b5e20/ffffff?text=Gram+Panchayat+Bhavan" alt="Gram Panchayat Bhavan" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300">
+                </div>
+                <div class="overflow-hidden rounded-xl border border-slate-200 shadow-sm group">
+                    <img src="https://placehold.co/600x400/2e7d32/ffffff?text=Haritha+Haram+Plantation" alt="Haritha Haram" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300">
+                </div>
+                <div class="overflow-hidden rounded-xl border border-slate-200 shadow-sm group">
+                    <img src="https://placehold.co/600x400/0277bd/ffffff?text=Water+Supply+Tank" alt="Water Supply" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300">
+                </div>
+                <div class="overflow-hidden rounded-xl border border-slate-200 shadow-sm group">
+                    <video controls preload="metadata" class="w-full aspect-video object-cover" aria-label="Vattimalla village festival video">
+                        <source src="assets/vattimalla-village-festival.mp4" type="video/mp4">
+                        మీ బ్రౌజర్ వీడియోను ప్లే చేయలేదు.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Map -->
+    <section id="location" class="py-16 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-sm font-bold uppercase tracking-wider text-gov-green">మా స్థానం</span>
+                <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">వట్టిమల్ల గ్రామపంచాయతీ మ్యాప్</h3>
+                <p class="text-slate-600 mt-2 text-sm">Vattimalla, Telangana 505301</p>
+            </div>
+            <div class="overflow-hidden rounded-2xl border border-slate-200 shadow-md bg-white">
+                <iframe
+                    title="Vattimalla Gram Panchayat location map"
+                    src="https://www.google.com/maps?q=Vattimalla%2C%20Telangana%20505301&ll=18.539062%2C78.665537&z=18&t=h&hl=en-US&gl=US&output=embed"
+                    width="100%"
+                    height="450"
+                    style="border:0;"
+                    loading="lazy"
+                    allowfullscreen
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Citizen Grievance & Feedback Form -->
+    <section id="grievance" class="py-16 bg-slate-100 border-t border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+                <div class="bg-gov-green text-white px-6 sm:px-8 py-6">
+                    <h3 class="text-xl sm:text-2xl font-bold flex items-center">
+                        <i class="fa-solid fa-envelope-open-text mr-3"></i> పౌర ఫిర్యాదు & సూచన పెట్టె
+                    </h3>
+                    <p class="text-sm text-green-100 mt-1">
+                        వీధి దీపాలు, పారిశుధ్యం, నీటి లీకేజీ గురించి నివేదించండి లేదా వట్టిమల్ల గ్రామపంచాయతీకి సూచనలు తెలియజేయండి.
+                    </p>
+                </div>
+
+                <form id="grievance-form" class="p-6 sm:p-8 space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="citizen-name" class="block text-sm font-semibold text-slate-700 mb-1.5">పూర్తి పేరు *</label>
+                            <input type="text" id="citizen-name" required placeholder="మీ పేరు నమోదు చేయండి" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-gov-green focus:border-gov-green outline-none text-sm">
+                        </div>
+                        <div>
+                            <label for="citizen-phone" class="block text-sm font-semibold text-slate-700 mb-1.5">మొబైల్ నంబర్ *</label>
+                            <input type="tel" id="citizen-phone" required placeholder="10 అంకెల మొబైల్ నంబర్" pattern="[0-9]{10}" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-gov-green focus:border-gov-green outline-none text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="ward-select" class="block text-sm font-semibold text-slate-700 mb-1.5">వార్డు సంఖ్య</label>
+                            <select id="ward-select" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-gov-green focus:border-gov-green outline-none text-sm bg-white">
+                                <option value="">వార్డు ఎంచుకోండి</option>
+                                <option value="Ward 1">Ward 1</option>
+                                <option value="Ward 2">Ward 2</option>
+                                <option value="Ward 3">Ward 3</option>
+                                <option value="Ward 4">Ward 4</option>
+                                <option value="Ward 5">Ward 5</option>
+                                <option value="Ward 6">Ward 6</option>
+                                <option value="Other">ఇతర / సాధారణ ప్రాంతం</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="category-select" class="block text-sm font-semibold text-slate-700 mb-1.5">సమస్య వర్గం *</label>
+                            <select id="category-select" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-gov-green focus:border-gov-green outline-none text-sm bg-white">
+                                <option value="Drinking Water">తాగునీరు / లీకేజ్</option>
+                                <option value="Sanitation">పారిశుధ్యం & చెత్త</option>
+                                <option value="Street Lights">వీధి దీపాలు</option>
+                                <option value="Roads & Drainage">రోడ్లు & డ్రైనేజీ</option>
+                                <option value="Suggestion">సాధారణ సూచన</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="grievance-details" class="block text-sm font-semibold text-slate-700 mb-1.5">వివరణ *</label>
+                        <textarea id="grievance-details" rows="4" required placeholder="సమస్యను మరియు ఖచ్చితమైన స్థానాన్ని సంక్షిప్తంగా వివరించండి..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-gov-green focus:border-gov-green outline-none text-sm"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-gov-green hover:bg-green-800 text-white font-semibold shadow-md transition flex items-center justify-center">
+                        <i class="fa-solid fa-paper-plane mr-2"></i> Submit Grievance
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+                <div>
+                    <h4 class="text-white font-bold text-lg flex items-center">
+                        <i class="fa-solid fa-wheat-awn text-amber-400 mr-2"></i> వట్టిమల్ల గ్రామపంచాయతీ
+                    </h4>
+                    <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+                        పారదర్శక గ్రామీణ స్థానిక పాలన, పౌరసేవలు మరియు సామాజిక అభివృద్ధికి అంకితమైన అధికారిక డిజిటల్ పోర్టల్.
+                    </p>
+                </div>
+                <div>
+                    <h5 class="text-white font-semibold text-sm uppercase tracking-wider mb-3">త్వరిత లింకులు</h5>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#about" class="hover:text-amber-400 transition">గ్రామం గురించి</a></li>
+                        <li><a href="#services" class="hover:text-amber-400 transition">పౌరసేవలు</a></li>
+                        <li><a href="#works" class="hover:text-amber-400 transition">అభివృద్ధి పనులు</a></li>
+                        <li><a href="#grievance" class="hover:text-amber-400 transition">ఫిర్యాదు పరిష్కారం</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white font-semibold text-sm uppercase tracking-wider mb-3">పంచాయతీ కార్యాలయం</h5>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        <i class="fa-solid fa-location-dot text-amber-400 mr-2"></i> గ్రామపంచాయతీ భవనం, వట్టిమల్ల, తెలంగాణ<br>
+                        <i class="fa-solid fa-clock text-amber-400 mr-2 mt-2"></i> సోమ – శని: ఉదయం 10:00 – సాయంత్రం 5:00
+                    </p>
+                </div>
+            </div>
+            <div class="pt-6 text-center text-xs text-slate-500">
+                &copy; <span id="year"></span> వట్టిమల్ల గ్రామపంచాయతీ. అన్ని హక్కులు రక్షించబడ్డాయి.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Service / Notification Modal (No alert()) -->
+    <div id="info-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden animate-fade-in">
+            <div class="bg-gov-green text-white px-6 py-4 flex justify-between items-center">
+                <h4 id="modal-title" class="font-bold text-lg">Information</h4>
+                <button onclick="closeModal()" class="text-white/80 hover:text-white text-xl leading-none">&times;</button>
+            </div>
+            <div class="p-6">
+                <p id="modal-body" class="text-slate-600 text-sm leading-relaxed"></p>
+                <div class="mt-6 flex justify-end">
+                    <button onclick="closeModal()" class="px-5 py-2 rounded-xl bg-gov-green text-white text-sm font-semibold hover:bg-green-800 transition">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Interactivity -->
+    <script>
+        // Set live date and footer year
+        document.addEventListener('DOMContentLoaded', () => {
+            const now = new Date();
+            const options = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' };
+            const liveDate = document.getElementById('live-date');
+            if (liveDate) {
+                liveDate.textContent = now.toLocaleDateString('te-IN', options);
+            }
+            document.getElementById('year').textContent = now.getFullYear();
+        });
+
+        // Mobile navigation toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Custom modal helpers
+        function openServiceModal(title, message) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').textContent = message;
+            document.getElementById('info-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('info-modal').classList.add('hidden');
+        }
+
+        // Close modal on outside click
+        document.getElementById('info-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'info-modal') closeModal();
+        });
+
+        // Filter development works
+        function filterWorks(status) {
+            const cards = document.querySelectorAll('.work-card');
+            const buttons = document.querySelectorAll('.work-filter-btn');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-gov-green', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+            });
+
+            event.target.classList.remove('bg-slate-100', 'text-slate-700');
+            event.target.classList.add('bg-gov-green', 'text-white');
+
+            cards.forEach(card => {
+                if (status === 'all' || card.classList.contains(status)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Grievance form submission handler
+        document.getElementById('grievance-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('citizen-name').value.trim();
+            const category = document.getElementById('category-select').value;
+            const refId = 'VTM-' + Math.floor(100000 + Math.random() * 900000);
+
+            openServiceModal(
+                'ఫిర్యాదు విజయవంతంగా నమోదు అయింది',
+                `ధన్యవాదాలు, ${name}. "${category}" సంబంధిత మీ నివేదిక రిఫరెన్స్ ID: ${refId} తో నమోదు అయింది. మా పంచాయతీ కార్యాలయం త్వరలో పరిశీలిస్తుంది.`
+            );
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
